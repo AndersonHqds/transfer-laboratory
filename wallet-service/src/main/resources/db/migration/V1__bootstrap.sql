@@ -1,0 +1,1 @@
+-- Technical Flyway marker. No business schema or financial table is defined here.

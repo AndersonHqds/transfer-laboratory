@@ -1,0 +1,4 @@
+interface:
+  display_name: "Financial Lab E2E"
+  short_description: "Executa o E2E incremental do Financial Lab"
+  default_prompt: "Use $financial-lab-e2e para testar o fluxo de transferência no estágio atual."

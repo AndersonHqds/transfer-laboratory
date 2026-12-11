@@ -1,0 +1,9 @@
+spring:
+  config:
+    activate:
+      on-profile: test
+
+logging:
+  level:
+    com.financiallab.wallet: INFO
+    org.testcontainers: INFO

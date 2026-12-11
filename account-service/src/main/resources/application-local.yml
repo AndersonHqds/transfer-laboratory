@@ -1,0 +1,15 @@
+spring:
+  config:
+    activate:
+      on-profile: local
+
+account:
+  seed:
+    enabled: ${ACCOUNT_SEED_ENABLED:false}
+
+logging:
+  structured:
+    format:
+      console: ${LOGGING_STRUCTURED_FORMAT:logstash}
+  level:
+    com.financiallab.account: INFO

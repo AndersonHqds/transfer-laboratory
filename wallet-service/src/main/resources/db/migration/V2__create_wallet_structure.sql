@@ -1,0 +1,9 @@
+CREATE TABLE wallets (
+    id UUID PRIMARY KEY,
+    account_id UUID NOT NULL UNIQUE,
+    balance BIGINT NOT NULL DEFAULT 0,
+    blocked BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    closed_at TIMESTAMPTZ,
+);

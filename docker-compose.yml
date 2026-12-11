@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_ADMIN_DB:-postgres}
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER:-postgres_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:-admin_local_password}
+      TRANSFER_DB_NAME: ${TRANSFER_DB_NAME:-transfer_db}
+      TRANSFER_DB_USER: ${TRANSFER_DB_USER:-transfer_user}
+      TRANSFER_DB_PASSWORD: ${TRANSFER_DB_PASSWORD:-transfer_local_password}
+      WALLET_DB_NAME: ${WALLET_DB_NAME:-wallet_db}
+      WALLET_DB_USER: ${WALLET_DB_USER:-wallet_user}
+      WALLET_DB_PASSWORD: ${WALLET_DB_PASSWORD:-wallet_local_password}
+      ACCOUNT_DB_NAME: ${ACCOUNT_DB_NAME:-account_db}
+      ACCOUNT_DB_USER: ${ACCOUNT_DB_USER:-account_user}
+      ACCOUNT_DB_PASSWORD: ${ACCOUNT_DB_PASSWORD:-account_local_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init-databases.sh:/docker-entrypoint-initdb.d/01-init-databases.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  postgres_data:

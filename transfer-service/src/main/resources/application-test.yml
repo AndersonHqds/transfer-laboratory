@@ -1,0 +1,9 @@
+spring:
+  config:
+    activate:
+      on-profile: test
+
+logging:
+  level:
+    com.financiallab.transfer: INFO
+    org.testcontainers: INFO

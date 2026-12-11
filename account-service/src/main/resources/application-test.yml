@@ -1,0 +1,13 @@
+spring:
+  config:
+    activate:
+      on-profile: test
+
+account:
+  seed:
+    enabled: false
+
+logging:
+  level:
+    com.financiallab.account: INFO
+    org.testcontainers: INFO
